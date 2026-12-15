@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="hi" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MSA Store</title>
+<meta name="theme-color" content="#0E7C66">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<style>
+:root{--bg:#F4F7F6;--sf:#fff;--ink:#12251F;--mu:#5B6F68;--ln:#DCE6E2;--br:#0E7C66;--bi:#fff;--gd:#E7B21C;--ch:#E3EFEB}
+@media(prefers-color-scheme:dark){:root{--bg:#0B1714;--sf:#13241F;--ink:#E8F2EE;--mu:#9DB5AC;--ln:#25403A;--br:#2FBF9B;--bi:#04201A;--ch:#1A332D}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Devanagari",system-ui,sans-serif;padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--sf);border-bottom:1px solid var(--ln);padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+.top{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto 8px}
+.top img{width:36px;height:36px;border-radius:10px}.top b{font-size:20px}.top span{color:var(--mu);font-size:12px;margin-inline-start:auto}
+.sb{max-width:760px;margin:0 auto;display:flex;gap:8px}
+.sb input{flex:1;min-width:0;height:46px;border-radius:23px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);padding:0 18px;font:inherit}
+.sb input:focus{outline:2px solid var(--br)}
+main{max-width:760px;margin:0 auto;padding:14px}
+h2{font-size:18px;margin:18px 0 10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--ln);background:var(--sf);color:var(--ink);border-radius:18px;height:36px;padding:0 14px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--br);color:var(--bi);border-color:var(--br);font-weight:700}
+.hero{background:linear-gradient(135deg,#0E7C66,#0B3D5C);color:#fff;border-radius:18px;padding:18px;margin-bottom:6px}
+.hero b{font-size:20px;display:block}.hero p{margin:4px 0 0;opacity:.92;font-size:14.5px}
+.row{display:flex;gap:12px;background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:12px;margin-bottom:10px}
+.ic{flex:none;width:56px;height:56px;border-radius:14px;color:#fff;display:grid;place-items:center;font-weight:800;font-size:24px}
+.inf{flex:1;min-width:0}.inf h3{margin:0;font-size:16.5px}.inf p{margin:2px 0 8px;color:var(--mu);font-size:13.5px;line-height:1.45}
+.tg{font-size:11.5px;color:var(--mu);background:var(--ch);padding:1px 8px;border-radius:9px;margin-inline-start:6px;font-weight:400}
+.bt{display:flex;gap:8px;flex-wrap:wrap}
+a.b,button.b{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 16px;border-radius:19px;font:inherit;font-size:14px;font-weight:700;text-decoration:none;border:1px solid var(--br);color:var(--br);background:transparent;cursor:pointer}
+a.b.m,button.b.m{background:var(--br);color:var(--bi)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.cat{display:flex;align-items:center;justify-content:center;min-height:52px;background:var(--sf);border:1px solid var(--ln);border-radius:14px;color:var(--ink);text-decoration:none;font-weight:700;text-align:center;padding:6px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:10px}
+.card ol{margin:6px 0 0;padding-inline-start:1.2em}.card li{margin:5px 0}
+.note{color:var(--mu);font-size:13.5px}.empty{text-align:center;color:var(--mu);padding:20px 0}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--sf);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;height:62px;border:0;background:none;color:var(--mu);font:inherit;font-size:13px;cursor:pointer}
+nav button b{display:block;font-size:20px;line-height:1.2}nav button.on{color:var(--br);font-weight:700}
+.pg{display:none}.pg.on{display:block}
+:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+</style></head><body>
+<header><div class="top"><img src="icon.svg" alt=""><b>MSA Store</b><span>सब कुछ फ़्री</span></div>
+<div class="sb"><input id="q" type="search" enterkeyhint="search" placeholder="ऐप खोजें…" autocomplete="off"></div></header>
+<main>
+<section class="pg on" id="p-home">
+ <div class="hero"><b>मेरे ऐप, सीधे इंस्टॉल</b><p>नीचे के सारे ऐप MSA के अपने हैं और बिल्कुल फ़्री हैं।</p></div>
+ <div class="chips" id="oc"></div>
+ <div id="own"></div>
+ <div id="gp1"></div>
+</section>
+<section class="pg" id="p-play">
+ <div class="hero"><b>Play Store के सारे ऐप</b><p>खोजिए या नीचे से चुनिए। ऐप Play Store में खुल जाएगा, वहीं से इंस्टॉल होगा।</p></div>
+ <div class="bt" style="margin:10px 0"><a class="b m" href="https://play.google.com/store/apps" data-ext>Play Store खोलें</a></div>
+ <h2>कैटेगरी</h2><div class="grid" id="cats"></div>
+ <h2>लोकप्रिय ऐप</h2><div class="chips" id="pc"></div><div id="pop" style="margin-top:8px"></div>
+ <div id="gp2"></div>
+</section>
+<section class="pg" id="p-info">
+ <div class="card"><h2 style="margin-top:0">MSA ऐप इंस्टॉल कैसे करें</h2><ol>
+  <li>ऐप के आगे "इंस्टॉल" दबाइए। APK फ़ाइल डाउनलोड होगी।</li>
+  <li>डाउनलोड हुई फ़ाइल खोलिए और "इस स्रोत से इंस्टॉल की इजाज़त" दीजिए।</li>
+  <li>"App blocked" (Play Protect) आए तो "Install anyway" या "फिर भी इंस्टॉल करें" चुनिए।</li>
+  <li>नया वर्ज़न आए तो वही इंस्टॉल दोबारा दबाइए, पुराने के ऊपर लग जाएगा।</li></ol></div>
+ <div class="card"><h2 style="margin-top:0">Play Store के ऐप</h2><p class="note" style="margin:0">Play Store के ऐप का मालिक कोई और है, इसलिए MSA Store उन्हें अपने यहाँ से बाँट नहीं सकता। यहाँ उनका सीधा लिंक है। दबाते ही ऐप का Play Store पेज खुलता है और वहीं से सुरक्षित इंस्टॉल होता है।</p></div>
+ <div class="card"><h2 style="margin-top:0">नया ऐप जोड़ना</h2><p class="note" style="margin:0">रिपॉज़िटरी की <b>docs/apps.js</b> फ़ाइल में एक लाइन जोड़ने से नया ऐप स्टोर में आ जाता है।</p></div>
+ <p class="note" style="text-align:center">MSA Store — Shamsheer Aslam</p>
+</section>
+</main>
+<nav><button class="on" data-t="home"><b>🏠</b>MSA ऐप</button><button data-t="play"><b>▶️</b>Play Store</button><button data-t="info"><b>ℹ️</b>जानकारी</button></nav>
+<script src="apps.js"></script>
+<script>
+var $=function(s){return document.querySelector(s)};
+var tab='home',ocat='सभी',pcat='सभी';
+function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ic(n){return '<div class="ic" style="background:hsl('+hue(n)+',55%,38%)">'+esc(n.trim().charAt(0).toUpperCase())+'</div>'}
+function playUrl(p){return 'https://play.google.com/store/apps/details?id='+p}
+function searchUrl(q){return 'https://play.google.com/store/search?q='+encodeURIComponent(q)+'&c=apps'}
+function chips(el,list,cur,fn){el.innerHTML=['सभी'].concat(list).map(function(c){return '<button class="chip'+(c===cur?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join('');
+ el.onclick=function(e){var b=e.target.closest('.chip');if(b)fn(b.getAttribute('data-c'))}}
+function uniq(a){return a.filter(function(x,i){return a.indexOf(x)===i})}
+function gp(q){return q?'<div class="card" style="margin-top:12px"><b>"'+esc(q)+'" Play Store में खोजें</b><p class="note" style="margin:4px 0 10px">Play Store पर मिलने वाला कोई भी ऐप यहाँ से खोज सकते हैं।</p><a class="b m" href="'+searchUrl(q)+'" data-ext>Play Store में खोजें</a></div>':''}
+function render(){
+ var A=window.APPS,q=$('#q').value.trim().toLowerCase();
+ chips($('#oc'),uniq(A.own.map(function(a){return a.c})),ocat,function(c){ocat=c;render()});
+ var own=A.own.filter(function(a){return (ocat==='सभी'||a.c===ocat)&&(!q||(a.n+' '+a.d+' '+a.c).toLowerCase().indexOf(q)>-1)});
+ $('#own').innerHTML=own.length?own.map(function(a){return '<div class="row">'+ic(a.n)+'<div class="inf"><h3>'+esc(a.n)+'<span class="tg">'+esc(a.c)+'</span></h3><p>'+esc(a.d)+'</p><div class="bt"><a class="b m" href="'+a.apk+'" data-ext>इंस्टॉल (फ़्री)</a>'+(a.web?'<a class="b" href="'+a.web+'" data-ext>खोलें</a>':'')+'</div></div></div>'}).join(''):'<div class="empty">इस नाम का MSA ऐप नहीं मिला।</div>';
+ $('#gp1').innerHTML=q?gp($('#q').value.trim()):'';
+ $('#cats').innerHTML=A.cats.map(function(c){return '<a class="cat" data-ext href="https://play.google.com/store/apps/category/'+c[1]+'">'+esc(c[0])+'</a>'}).join('');
+ chips($('#pc'),uniq(A.play.map(function(a){return a[2]})),pcat,function(c){pcat=c;render()});
+ var pl=A.play.filter(function(a){return (pcat==='सभी'||a[2]===pcat)&&(!q||(a[0]+' '+a[2]).toLowerCase().indexOf(q)>-1)});
+ $('#pop').innerHTML=pl.length?pl.map(function(a){return '<div class="row">'+ic(a[0])+'<div class="inf"><h3>'+esc(a[0])+'<span class="tg">'+esc(a[2])+'</span></h3><div class="bt" style="margin-top:8px"><a class="b m" href="'+playUrl(a[1])+'" data-ext>Play Store पर खोलें</a></div></div></div>'}).join(''):'<div class="empty">लिस्ट में नहीं मिला। नीचे Play Store में खोजें।</div>';
+ $('#gp2').innerHTML=q?gp($('#q').value.trim()):'';
+}
+function go(t){tab=t;document.querySelectorAll('.pg').forEach(function(p){p.classList.toggle('on',p.id==='p-'+t)});document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});window.scrollTo(0,0)}
+document.querySelector('nav').onclick=function(e){var b=e.target.closest('button');if(b)go(b.dataset.t)};
+$('#q').addEventListener('input',render);
+$('#q').addEventListener('keydown',function(e){if(e.key==='Enter'){var v=this.value.trim();if(v&&tab==='play'){window.open(searchUrl(v),'_blank')}this.blur()}});
+document.addEventListener('click',function(e){var a=e.target.closest('a[data-ext]');if(a){e.preventDefault();window.open(a.href,'_blank','noopener')}});
+render();
+try{var s=document.createElement('script');s.src='https://mumuhammadshamsherali123-arch.github.io/msa-store/apps.js?t='+Date.now();s.onload=render;document.head.appendChild(s)}catch(e){}
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(function(){});
+</script></body></html>
