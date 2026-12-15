@@ -1,0 +1,18 @@
+window.APPS={
+own:[
+{n:"ADN Academy",d:"AI इंजीनियरिंग उर्दू में: उस्ताद शमशीर असलम स्क्रीन पर करके सिखाते हैं।",c:"सीखना",apk:"https://github.com/mumuhammadshamsherali123-arch/Ai-engineering-ADN-Academy786/releases/download/latest-build/adn-academy.apk",web:"https://mumuhammadshamsherali123-arch.github.io/Ai-engineering-ADN-Academy786/"},
+{n:"ADN+MSA",d:"टिकटॉक जैसा ऐप: रील्स, चैट, स्टेटस, फ़ोटो और कॉल।",c:"सोशल",apk:"https://github.com/mumuhammadshamsherali123-arch/adn-msa-android/releases/download/latest-build/adn-msa.apk",web:"https://mumuhammadshamsherali123-arch.github.io/adn-msa/"},
+{n:"शहीना असिस्टेंट",d:"आवाज़ से चलने वाली असिस्टेंट। \"शहीना\" कहिए, वह काम करेगी।",c:"असिस्टेंट",apk:"https://github.com/mumuhammadshamsherali123-arch/shaheena-assistant/releases/download/latest-build/shaheena.apk"},
+{n:"शहीना AI",d:"उर्दू चैट असिस्टेंट, फ़ोन के असली कमांड के साथ।",c:"असिस्टेंट",apk:"https://github.com/mumuhammadshamsherali123-arch/shaheena-android/releases/download/latest-build/shaheena.apk",web:"https://mumuhammadshamsherali123-arch.github.io/My_Shaheena/"},
+{n:"SSA चैट",d:"व्हाट्सऐप जैसा चैट: ग्रुप, वॉइस मैसेज, फ़ाइलें, कॉल।",c:"सोशल",apk:"https://github.com/mumuhammadshamsherali123-arch/ssa-android/releases/download/latest-build/ssa.apk",web:"https://mumuhammadshamsherali123-arch.github.io/ssa-chat/"},
+{n:"SF नूर मीट",d:"इस्लामी वीडियो मीटिंग ऐप।",c:"सोशल",apk:"https://github.com/mumuhammadshamsherali123-arch/sf-noor-meet-android/releases/download/latest-build/sf-noor-meet.apk",web:"https://mumuhammadshamsherali123-arch.github.io/sf-noor-meet/"}
+],
+play:[
+["WhatsApp","com.whatsapp","सोशल"],["Facebook","com.facebook.katana","सोशल"],["Facebook Lite","com.facebook.lite","सोशल"],["Messenger","com.facebook.orca","सोशल"],["Instagram","com.instagram.android","सोशल"],["Telegram","org.telegram.messenger","सोशल"],["Snapchat","com.snapchat.android","सोशल"],["X (Twitter)","com.twitter.android","सोशल"],["LinkedIn","com.linkedin.android","सोशल"],["Pinterest","com.pinterest","सोशल"],["WhatsApp Business","com.whatsapp.w4b","सोशल"],
+["YouTube","com.google.android.youtube","वीडियो"],["Netflix","com.netflix.mediaclient","वीडियो"],["JioHotstar / Hotstar","in.startv.hotstar","वीडियो"],["Spotify","com.spotify.music","वीडियो"],
+["Chrome","com.android.chrome","टूल्स"],["Gmail","com.google.android.gm","टूल्स"],["Google Maps","com.google.android.apps.maps","टूल्स"],["Google Drive","com.google.android.apps.docs","टूल्स"],["Google Translate","com.google.android.apps.translate","टूल्स"],["Gemini","com.google.android.apps.bard","टूल्स"],["Truecaller","com.truecaller","टूल्स"],["Zoom","us.zoom.videomeetings","टूल्स"],["Google Meet","com.google.android.apps.tachyon","टूल्स"],["Canva","com.canva.editor","टूल्स"],["CapCut","com.lemon.lvoverseas","टूल्स"],["InShot","com.camerasideas.instashot","टूल्स"],
+["PhonePe","com.phonepe.app","पैसे/शॉपिंग"],["Google Pay","com.google.android.apps.nbu.paisa.user","पैसे/शॉपिंग"],["Paytm","net.one97.paytm","पैसे/शॉपिंग"],["Amazon Shopping","in.amazon.mShop.android.shopping","पैसे/शॉपिंग"],["Flipkart","com.flipkart.android","पैसे/शॉपिंग"],["Meesho","com.meesho.supply","पैसे/शॉपिंग"],
+["Duolingo","com.duolingo","सीखना"],["Subway Surfers","com.kiloo.subwaysurf","गेम"],["Candy Crush Saga","com.king.candycrushsaga","गेम"],["Ludo King","com.ludo.king","गेम"]
+],
+cats:[["गेम","GAME"],["सोशल","SOCIAL"],["शिक्षा","EDUCATION"],["टूल्स","TOOLS"],["वीडियो","VIDEO_PLAYERS"],["संगीत","MUSIC_AND_AUDIO"],["शॉपिंग","SHOPPING"],["पैसे/फ़ाइनेंस","FINANCE"],["फ़ोटो","PHOTOGRAPHY"],["स्वास्थ्य","HEALTH_AND_FITNESS"],["यात्रा","TRAVEL_AND_LOCAL"],["न्यूज़","NEWS_AND_MAGAZINES"]]
+};
