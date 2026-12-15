@@ -24,6 +24,7 @@ h2{font-size:18px;margin:18px 0 10px}
 .hero b{font-size:20px;display:block}.hero p{margin:4px 0 0;opacity:.92;font-size:14.5px}
 .row{display:flex;gap:12px;background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:12px;margin-bottom:10px}
 .ic{flex:none;width:56px;height:56px;border-radius:14px;color:#fff;display:grid;place-items:center;font-weight:800;font-size:24px}
+.ic img,img.ic{object-fit:cover}img.ic{background:var(--ch)}
 .inf{flex:1;min-width:0}.inf h3{margin:0;font-size:16.5px}.inf p{margin:2px 0 8px;color:var(--mu);font-size:13.5px;line-height:1.45}
 .tg{font-size:11.5px;color:var(--mu);background:var(--ch);padding:1px 8px;border-radius:9px;margin-inline-start:6px;font-weight:400}
 .bt{display:flex;gap:8px;flex-wrap:wrap}
@@ -74,7 +75,7 @@ var $=function(s){return document.querySelector(s)};
 var tab='home',ocat='सभी',pcat='सभी';
 function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function ic(n){return '<div class="ic" style="background:hsl('+hue(n)+',55%,38%)">'+esc(n.trim().charAt(0).toUpperCase())+'</div>'}
+function ic(n,i){if(i)return '<img class="ic" src="'+esc(i)+'" alt="" loading="lazy">';return '<div class="ic" style="background:hsl('+hue(n)+',55%,38%)">'+esc(n.trim().charAt(0).toUpperCase())+'</div>'}
 function playUrl(p){return 'https://play.google.com/store/apps/details?id='+p}
 function searchUrl(q){return 'https://play.google.com/store/search?q='+encodeURIComponent(q)+'&c=apps'}
 function chips(el,list,cur,fn){el.innerHTML=['सभी'].concat(list).map(function(c){return '<button class="chip'+(c===cur?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join('');
@@ -85,7 +86,7 @@ function render(){
  var A=window.APPS,q=$('#q').value.trim().toLowerCase();
  chips($('#oc'),uniq(A.own.map(function(a){return a.c})),ocat,function(c){ocat=c;render()});
  var own=A.own.filter(function(a){return (ocat==='सभी'||a.c===ocat)&&(!q||(a.n+' '+a.d+' '+a.c).toLowerCase().indexOf(q)>-1)});
- $('#own').innerHTML=own.length?own.map(function(a){return '<div class="row">'+ic(a.n)+'<div class="inf"><h3>'+esc(a.n)+'<span class="tg">'+esc(a.c)+'</span></h3><p>'+esc(a.d)+'</p><div class="bt"><a class="b m" href="'+a.apk+'" data-ext>इंस्टॉल (फ़्री)</a>'+(a.web?'<a class="b" href="'+a.web+'" data-ext>खोलें</a>':'')+'</div></div></div>'}).join(''):'<div class="empty">इस नाम का MSA ऐप नहीं मिला।</div>';
+ $('#own').innerHTML=own.length?own.map(function(a){return '<div class="row">'+ic(a.n,a.i)+'<div class="inf"><h3>'+esc(a.n)+'<span class="tg">'+esc(a.c)+'</span></h3><p>'+esc(a.d)+'</p><div class="bt"><a class="b m" href="'+a.apk+'" data-ext>इंस्टॉल (फ़्री)</a>'+(a.web?'<a class="b" href="'+a.web+'" data-ext>खोलें</a>':'')+'</div></div></div>'}).join(''):'<div class="empty">इस नाम का MSA ऐप नहीं मिला।</div>';
  $('#gp1').innerHTML=q?gp($('#q').value.trim()):'';
  $('#cats').innerHTML=A.cats.map(function(c){return '<a class="cat" data-ext href="https://play.google.com/store/apps/category/'+c[1]+'">'+esc(c[0])+'</a>'}).join('');
  chips($('#pc'),uniq(A.play.map(function(a){return a[2]})),pcat,function(c){pcat=c;render()});
