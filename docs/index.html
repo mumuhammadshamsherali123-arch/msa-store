@@ -53,9 +53,8 @@ nav button b{display:block;font-size:20px;line-height:1.2}nav button.on{color:va
 <section class="pg" id="p-play">
  <div class="hero"><b>Play Store के सारे ऐप</b><p>खोजिए या नीचे से चुनिए। ऐप Play Store में खुल जाएगा, वहीं से इंस्टॉल होगा।</p></div>
  <div class="bt" style="margin:10px 0"><a class="b m" href="https://play.google.com/store/apps" data-ext>Play Store खोलें</a></div>
- <h2>कैटेगरी</h2><div class="grid" id="cats"></div>
- <h2>लोकप्रिय ऐप</h2><div class="chips" id="pc"></div><div id="pop" style="margin-top:8px"></div>
- <div id="gp2"></div>
+ <div id="gp2"></div><div id="pwrap"><h2>कैटेगरी</h2><div class="grid" id="cats"></div>
+ <h2>लोकप्रिय ऐप</h2><div class="chips" id="pc"></div><div id="pop" style="margin-top:8px"></div></div>
 </section>
 <section class="pg" id="p-info">
  <div class="card"><h2 style="margin-top:0">MSA ऐप इंस्टॉल कैसे करें</h2><ol>
@@ -70,36 +69,72 @@ nav button b{display:block;font-size:20px;line-height:1.2}nav button.on{color:va
 </main>
 <nav><button class="on" data-t="home"><b>🏠</b>MSA ऐप</button><button data-t="play"><b>▶️</b>Play Store</button><button data-t="info"><b>ℹ️</b>जानकारी</button></nav>
 <script src="apps.js"></script>
+<script src="auto.js"></script>
 <script>
 var $=function(s){return document.querySelector(s)};
 var tab='home',ocat='सभी',pcat='सभी';
 function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function ic(n,i){if(i)return '<img class="ic" src="'+esc(i)+'" alt="" loading="lazy">';return '<div class="ic" style="background:hsl('+hue(n)+',55%,38%)">'+esc(n.trim().charAt(0).toUpperCase())+'</div>'}
+function ic(n,i){if(i){var L=String(i).split('|');if(!/^https?:/.test(L[0]))L.push(BASE+L[0]);return '<img class="ic" src="'+esc(L[0])+'" data-alt="'+esc(L.slice(1).join('|'))+'" data-n="'+esc(n)+'" alt="" loading="lazy" onerror="icErr(this)">'}return '<div class="ic" style="background:hsl('+hue(n)+',55%,38%)">'+esc(n.trim().charAt(0).toUpperCase())+'</div>'}
+var BASE='https://mumuhammadshamsherali123-arch.github.io/msa-store/',OWNER='mumuhammadshamsherali123-arch',API='https://adn-academy-api.onrender.com/api/play/search?q=',DISC=[],pres={q:'',st:'',list:[]},ptimer=null;
+function icErr(im){var a=(im.getAttribute('data-alt')||'').split('|').filter(Boolean);if(a.length){im.setAttribute('data-alt',a.slice(1).join('|'));im.src=a[0]}else{var d=document.createElement('div');d.className='ic';d.style.background='hsl('+hue(im.getAttribute('data-n')||'?')+',55%,38%)';d.textContent=(im.getAttribute('data-n')||'?').trim().charAt(0).toUpperCase();im.replaceWith(d)}}
+function ownList(){var cur=window.APPS.own.slice(),au=(window.AUTO||[]).concat(DISC);
+ au.forEach(function(x){var f=cur.filter(function(c){return c.apk===x.apk})[0];if(f){if(x.i&&String(x.i).indexOf('icons/auto/')===0)f.i=x.i}else cur.push({n:x.n,i:x.i,d:x.d||'',c:'नया',apk:x.apk,web:x.web})});
+ return cur}
 function playUrl(p){return 'https://play.google.com/store/apps/details?id='+p}
 function searchUrl(q){return 'https://play.google.com/store/search?q='+encodeURIComponent(q)+'&c=apps'}
 function chips(el,list,cur,fn){el.innerHTML=['सभी'].concat(list).map(function(c){return '<button class="chip'+(c===cur?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join('');
  el.onclick=function(e){var b=e.target.closest('.chip');if(b)fn(b.getAttribute('data-c'))}}
 function uniq(a){return a.filter(function(x,i){return a.indexOf(x)===i})}
-function gp(q){return q?'<div class="card" style="margin-top:12px"><b>"'+esc(q)+'" Play Store में खोजें</b><p class="note" style="margin:4px 0 10px">Play Store पर मिलने वाला कोई भी ऐप यहाँ से खोज सकते हैं।</p><a class="b m" href="'+searchUrl(q)+'" data-ext>Play Store में खोजें</a></div>':''}
+function gp(q){
+ if(!q||q.length<2)return '';
+ var fb='<a class="b m" href="'+searchUrl(q)+'" data-ext>Play Store में खोजें</a>';
+ var h='<h2>Play Store के ऐप: "'+esc(q)+'"</h2>';
+ if(pres.q!==q||pres.st==='load')return h+'<div class="empty">Play Store में खोज रहा हूँ…<br><span class="note">पहली बार 30–60 सेकंड लग सकते हैं</span></div>';
+ if(pres.st==='err'||!pres.list.length)return h+'<div class="card"><p class="note" style="margin:0 0 10px">'+(pres.st==='err'?'अभी सूची नहीं आ सकी।':'कोई ऐप नहीं मिला।')+' सीधे Play Store में खोजें:</p>'+fb+'</div>';
+ return h+pres.list.map(function(a){return '<div class="row">'+ic(a.n,a.icon)+'<div class="inf"><h3>'+esc(a.n)+'</h3><p style="margin-bottom:8px">'+esc(a.dev)+'</p><div class="bt"><a class="b m" href="'+playUrl(a.id)+'" data-ext>Play Store से इंस्टॉल</a></div></div></div>'}).join('')+'<div class="note" style="text-align:center;margin:6px 0">इंस्टॉल Play Store के पेज से होता है।</div>';
+}
+function doSearch(q){
+ clearTimeout(ptimer);
+ if(q.length<2){pres={q:'',st:'',list:[]};return}
+ ptimer=setTimeout(function(){
+  pres={q:q,st:'load',list:[]};render();
+  var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},75000);
+  fetch(API+encodeURIComponent(q),ctl?{signal:ctl.signal}:{}).then(function(r){return r.json()}).then(function(j){if(pres.q===q){pres={q:q,st:j.error?'err':'ok',list:j.apps||[]};render()}}).catch(function(){if(pres.q===q){pres.st='err';render()}}).then(function(){clearTimeout(tm)});
+ },500);
+}
 function render(){
- var A=window.APPS,q=$('#q').value.trim().toLowerCase();
- chips($('#oc'),uniq(A.own.map(function(a){return a.c})),ocat,function(c){ocat=c;render()});
- var own=A.own.filter(function(a){return (ocat==='सभी'||a.c===ocat)&&(!q||(a.n+' '+a.d+' '+a.c).toLowerCase().indexOf(q)>-1)});
+ var A=window.APPS,OW=ownList(),q=$('#q').value.trim().toLowerCase();
+ chips($('#oc'),uniq(OW.map(function(a){return a.c})),ocat,function(c){ocat=c;render()});
+ var own=OW.filter(function(a){return (ocat==='सभी'||a.c===ocat)&&(!q||(a.n+' '+a.d+' '+a.c).toLowerCase().indexOf(q)>-1)});
  $('#own').innerHTML=own.length?own.map(function(a){return '<div class="row">'+ic(a.n,a.i)+'<div class="inf"><h3>'+esc(a.n)+'<span class="tg">'+esc(a.c)+'</span></h3><p>'+esc(a.d)+'</p><div class="bt"><a class="b m" href="'+a.apk+'" data-ext>इंस्टॉल (फ़्री)</a>'+(a.web?'<a class="b" href="'+a.web+'" data-ext>खोलें</a>':'')+'</div></div></div>'}).join(''):'<div class="empty">इस नाम का MSA ऐप नहीं मिला।</div>';
  $('#gp1').innerHTML=q?gp($('#q').value.trim()):'';
  $('#cats').innerHTML=A.cats.map(function(c){return '<a class="cat" data-ext href="https://play.google.com/store/apps/category/'+c[1]+'">'+esc(c[0])+'</a>'}).join('');
  chips($('#pc'),uniq(A.play.map(function(a){return a[2]})),pcat,function(c){pcat=c;render()});
  var pl=A.play.filter(function(a){return (pcat==='सभी'||a[2]===pcat)&&(!q||(a[0]+' '+a[2]).toLowerCase().indexOf(q)>-1)});
  $('#pop').innerHTML=pl.length?pl.map(function(a){return '<div class="row">'+ic(a[0])+'<div class="inf"><h3>'+esc(a[0])+'<span class="tg">'+esc(a[2])+'</span></h3><div class="bt" style="margin-top:8px"><a class="b m" href="'+playUrl(a[1])+'" data-ext>Play Store पर खोलें</a></div></div></div>'}).join(''):'<div class="empty">लिस्ट में नहीं मिला। नीचे Play Store में खोजें।</div>';
- $('#gp2').innerHTML=q?gp($('#q').value.trim()):'';
+ $('#gp2').innerHTML=q?gp($('#q').value.trim()):'';$('#pwrap').style.display=q.length>1?'none':'';
 }
 function go(t){tab=t;document.querySelectorAll('.pg').forEach(function(p){p.classList.toggle('on',p.id==='p-'+t)});document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});window.scrollTo(0,0)}
 document.querySelector('nav').onclick=function(e){var b=e.target.closest('button');if(b)go(b.dataset.t)};
-$('#q').addEventListener('input',render);
-$('#q').addEventListener('keydown',function(e){if(e.key==='Enter'){var v=this.value.trim();if(v&&tab==='play'){window.open(searchUrl(v),'_blank')}this.blur()}});
+$('#q').addEventListener('input',function(){render();doSearch(this.value.trim())});
+$('#q').addEventListener('keydown',function(e){if(e.key==='Enter'){var v=this.value.trim();this.blur()}});
 document.addEventListener('click',function(e){var a=e.target.closest('a[data-ext]');if(a){e.preventDefault();window.open(a.href,'_blank','noopener')}});
 render();
-try{var s=document.createElement('script');s.src='https://mumuhammadshamsherali123-arch.github.io/msa-store/apps.js?t='+Date.now();s.onload=render;document.head.appendChild(s)}catch(e){}
+['apps.js','auto.js'].forEach(function(f){try{var s=document.createElement('script');s.src=BASE+f+'?t='+Date.now();s.onload=render;document.head.appendChild(s)}catch(e){}});
+function ghj(u){return fetch(u,{headers:{Accept:'application/vnd.github+json'}}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function knownRepos(){var s={'msa-store':1};(window.APPS.own||[]).concat(window.AUTO||[]).forEach(function(a){var m=/github\.com\/[^\/]+\/([^\/]+)\/releases/.exec(a.apk||'');if(m)s[m[1].toLowerCase()]=1});return s}
+function discover(){
+ try{var c=JSON.parse(localStorage.getItem('msa_disc')||'null');if(c&&Date.now()-c.t<1800000){DISC=c.v;render();return}}catch(e){}
+ ghj('https://api.github.com/users/'+OWNER+'/repos?per_page=100&sort=pushed').then(function(rs){
+  var k=knownRepos(),todo=rs.filter(function(r){return !r.fork&&!r.archived&&!k[r.name.toLowerCase()]});
+  return Promise.all(todo.map(function(r){return ghj('https://api.github.com/repos/'+OWNER+'/'+r.name+'/releases/latest').then(function(rel){
+   var as=(rel.assets||[]).filter(function(a){return /\.apk$/i.test(a.name)})[0];if(!as)return null;
+   var b='https://raw.githubusercontent.com/'+OWNER+'/'+r.name+'/'+(r.default_branch||'main')+'/app/src/main/res/';
+   return {n:r.name.replace(/[-_]+/g,' '),i:[b+'mipmap-xxxhdpi/ic_launcher.png',b+'mipmap-xxxhdpi/ic_launcher.webp',b+'mipmap-xxhdpi/ic_launcher.png',b+'mipmap-xxhdpi/ic_launcher.webp'].join('|'),d:r.description||'',apk:as.browser_download_url,web:r.has_pages?'https://'+OWNER+'.github.io/'+r.name+'/':''}
+  }).catch(function(){return null})}))
+ }).then(function(l){DISC=l.filter(Boolean);try{localStorage.setItem('msa_disc',JSON.stringify({t:Date.now(),v:DISC}))}catch(e){}render()}).catch(function(){})
+}
+discover();
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(function(){});
 </script></body></html>
