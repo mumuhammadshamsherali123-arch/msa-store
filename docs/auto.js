@@ -16,6 +16,14 @@ window.AUTO=[
 "u": "2026-12-15T06:23:08Z"
 },
 {
+"n": "SAK Agent",
+"i": "icons/auto/msa-private-agent.webp",
+"apk": "https://github.com/mumuhammadshamsherali123-arch/msa-private-agent/releases/download/latest-build/msa-private-agent.apk",
+"d": "MSA Private Agent - private encrypted assistant",
+"web": "https://mumuhammadshamsherali123-arch.github.io/msa-private-agent/",
+"u": "2026-12-16T08:14:57Z"
+},
+{
 "n": "SF Noor Meet",
 "i": "icons/auto/sf-noor-meet-android.png",
 "apk": "https://github.com/mumuhammadshamsherali123-arch/sf-noor-meet-android/releases/download/latest-build/sf-noor-meet.apk",
