@@ -21,7 +21,7 @@ window.AUTO=[
 "apk": "https://github.com/mumuhammadshamsherali123-arch/msa-private-agent/releases/download/latest-build/sak-agent.apk",
 "d": "SAK Agent - private encrypted assistant and video vault",
 "web": "https://mumuhammadshamsherali123-arch.github.io/msa-private-agent/",
-"u": "2026-12-16T08:32:15Z"
+"u": "2026-12-16T19:35:52Z"
 },
 {
 "n": "SF Noor Meet",
