@@ -18,10 +18,10 @@ window.AUTO=[
 {
 "n": "SAK Agent",
 "i": "icons/auto/msa-private-agent.webp",
-"apk": "https://github.com/mumuhammadshamsherali123-arch/msa-private-agent/releases/download/latest-build/msa-private-agent.apk",
-"d": "MSA Private Agent - private encrypted assistant",
+"apk": "https://github.com/mumuhammadshamsherali123-arch/msa-private-agent/releases/download/latest-build/sak-agent.apk",
+"d": "SAK Agent - private encrypted assistant and video vault",
 "web": "https://mumuhammadshamsherali123-arch.github.io/msa-private-agent/",
-"u": "2026-12-16T08:14:57Z"
+"u": "2026-12-16T08:32:15Z"
 },
 {
 "n": "SF Noor Meet",
