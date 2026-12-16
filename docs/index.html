@@ -2,8 +2,8 @@
 <html lang="hi" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MSA Store</title>
-<meta name="theme-color" content="#0E7C66">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/webp" href="icon.webp">
 <style>
 :root{--bg:#F4F7F6;--sf:#fff;--ink:#12251F;--mu:#5B6F68;--ln:#DCE6E2;--br:#0E7C66;--bi:#fff;--gd:#E7B21C;--ch:#E3EFEB}
 @media(prefers-color-scheme:dark){:root{--bg:#0B1714;--sf:#13241F;--ink:#E8F2EE;--mu:#9DB5AC;--ln:#25403A;--br:#2FBF9B;--bi:#04201A;--ch:#1A332D}}
@@ -11,7 +11,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Devanagari",system-ui,sans-serif;padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 header{position:sticky;top:0;z-index:5;background:var(--sf);border-bottom:1px solid var(--ln);padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
 .top{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto 8px}
-.top img{width:36px;height:36px;border-radius:10px}.top b{font-size:20px}.top span{color:var(--mu);font-size:12px;margin-inline-start:auto}
+.top img{width:42px;height:42px;border-radius:50%}.top b{font-size:20px}.top span{color:var(--mu);font-size:12px;margin-inline-start:auto}
 .sb{max-width:760px;margin:0 auto;display:flex;gap:8px}
 .sb input{flex:1;min-width:0;height:46px;border-radius:23px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);padding:0 18px;font:inherit}
 .sb input:focus{outline:2px solid var(--br)}
@@ -41,7 +41,7 @@ nav button b{display:block;font-size:20px;line-height:1.2}nav button.on{color:va
 .pg{display:none}.pg.on{display:block}
 :focus-visible{outline:3px solid var(--gd);outline-offset:2px}
 </style></head><body>
-<header><div class="top"><img src="icon.svg" alt=""><b>MSA Store</b><span>सब कुछ फ़्री</span></div>
+<header><div class="top"><img src="icon.webp" alt="MSA Store"><b>MSA Store</b><span>सब कुछ फ़्री</span></div>
 <div class="sb"><input id="q" type="search" enterkeyhint="search" placeholder="ऐप खोजें…" autocomplete="off"></div></header>
 <main>
 <section class="pg on" id="p-home">
