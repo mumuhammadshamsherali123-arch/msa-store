@@ -64,7 +64,9 @@ def badging(apk):
 def pick_icon(zf, path):
     names = zf.namelist()
     if path and path in names:
-        return path
+        base = os.path.basename(path)
+        same = [n for n in names if n.startswith('res/') and os.path.basename(n) == base]
+        return max(same, key=lambda n: zf.getinfo(n).file_size) if same else path
     cands = [n for n in names if re.search(r'res/[^/]*mipmap[^/]*/.*launcher.*\.(png|webp)$', n, re.I)]
     cands += [n for n in names if re.search(r'res/[^/]*drawable[^/]*/.*(icon|logo).*\.(png|webp)$', n, re.I)]
     if not cands:
