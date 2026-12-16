@@ -47,11 +47,9 @@ jobs:
       - name: Prepare web files and launcher icon
         if: github.event_name != 'schedule'
         run: |
-          sudo apt-get update -y
-          sudo apt-get install -y librsvg2-bin
           mkdir -p app/src/main/assets/www app/src/main/res/mipmap-xxxhdpi
           cp -r docs/* app/src/main/assets/www/
-          rsvg-convert -w 192 -h 192 docs/icon.svg -o app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          cp docs/icon.webp app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp
       - name: Build debug APK
         if: github.event_name != 'schedule'
         run: gradle assembleDebug --no-daemon --stacktrace
