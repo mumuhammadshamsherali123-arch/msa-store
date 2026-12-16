@@ -1,1 +1,1 @@
-{"name":"MSA Store","short_name":"MSA Store","start_url":"./","display":"standalone","background_color":"#0B3D5C","theme_color":"#0E7C66","lang":"hi","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{"name":"MSA Store","short_name":"MSA Store","start_url":"./","display":"standalone","background_color":"#000000","theme_color":"#0B0B0B","lang":"hi","icons":[{"src":"icon.webp","sizes":"144x144","type":"image/webp","purpose":"any"}]}
