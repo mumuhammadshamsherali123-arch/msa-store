@@ -50,6 +50,8 @@ jobs:
           mkdir -p app/src/main/assets/www app/src/main/res/mipmap-xxxhdpi
           cp -r docs/* app/src/main/assets/www/
           cp docs/icon.webp app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp
+          pip install pillow
+          python3 scripts/make_icon.py
       - name: Build debug APK
         if: github.event_name != 'schedule'
         run: gradle assembleDebug --no-daemon --stacktrace
