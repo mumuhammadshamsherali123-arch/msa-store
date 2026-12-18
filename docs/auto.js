@@ -40,6 +40,14 @@ window.AUTO=[
 "u": "2026-12-08T01:21:02Z"
 },
 {
+"n": "آخرت کا سفر",
+"i": "icons/auto/aakhirat-game.webp",
+"apk": "https://github.com/mumuhammadshamsherali123-arch/aakhirat-game/releases/download/latest-build/aakhirat-game.apk",
+"d": "Aakhirat Ka Safar - Islamic 3D survival game (prototype)",
+"web": "https://mumuhammadshamsherali123-arch.github.io/aakhirat-game/",
+"u": "2026-12-18T04:26:30Z"
+},
+{
 "n": "شاہینہ AI",
 "i": "icons/auto/shaheena-android.png",
 "apk": "https://github.com/mumuhammadshamsherali123-arch/shaheena-android/releases/download/latest-build/shaheena.apk",
