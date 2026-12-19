@@ -45,7 +45,7 @@ window.AUTO=[
 "apk": "https://github.com/mumuhammadshamsherali123-arch/aakhirat-game/releases/download/latest-build/aakhirat-game.apk",
 "d": "Aakhirat Ka Safar - Islamic 3D survival game (prototype)",
 "web": "https://mumuhammadshamsherali123-arch.github.io/aakhirat-game/",
-"u": "2026-12-18T04:26:30Z"
+"u": "2026-12-19T13:12:58Z"
 },
 {
 "n": "شاہینہ AI",
