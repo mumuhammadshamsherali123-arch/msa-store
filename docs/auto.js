@@ -24,6 +24,14 @@ window.AUTO=[
 "u": "2026-12-21T19:03:32Z"
 },
 {
+"n": "SAK Buddy",
+"i": "icons/auto/sak-buddy.webp",
+"apk": "https://github.com/mumuhammadshamsherali123-arch/sak-buddy/releases/download/latest-build/sak-buddy.apk",
+"d": "SAK Buddy - voice assistant with animated avatar",
+"web": "",
+"u": "2026-12-24T10:40:14Z"
+},
+{
 "n": "SF Noor Meet",
 "i": "icons/auto/sf-noor-meet-android.png",
 "apk": "https://github.com/mumuhammadshamsherali123-arch/sf-noor-meet-android/releases/download/latest-build/sf-noor-meet.apk",
