@@ -8,6 +8,14 @@ window.AUTO=[
 "u": "2026-12-11T20:42:33Z"
 },
 {
+"n": "Adnan Anwar",
+"i": "icons/auto/sak-buddy.webp",
+"apk": "https://github.com/mumuhammadshamsherali123-arch/sak-buddy/releases/download/latest-build/sak-buddy.apk",
+"d": "SAK Buddy - voice assistant with animated avatar",
+"web": "",
+"u": "2026-12-25T05:37:57Z"
+},
+{
 "n": "Ai engineering ADN Academy",
 "i": "icons/auto/Ai-engineering-ADN-Academy786.png",
 "apk": "https://github.com/mumuhammadshamsherali123-arch/Ai-engineering-ADN-Academy786/releases/download/latest-build/adn-academy.apk",
@@ -22,14 +30,6 @@ window.AUTO=[
 "d": "SAK Agent - private encrypted assistant and video vault",
 "web": "https://mumuhammadshamsherali123-arch.github.io/msa-private-agent/",
 "u": "2026-12-21T19:03:32Z"
-},
-{
-"n": "SAK Buddy",
-"i": "icons/auto/sak-buddy.webp",
-"apk": "https://github.com/mumuhammadshamsherali123-arch/sak-buddy/releases/download/latest-build/sak-buddy.apk",
-"d": "SAK Buddy - voice assistant with animated avatar",
-"web": "",
-"u": "2026-12-24T10:40:14Z"
 },
 {
 "n": "SF Noor Meet",
